@@ -15,7 +15,7 @@ export function ServerSidebar({ isSheet }: ServerSidebarProps) {
         <aside
             className={cn(
                 'flex flex-col gap-4 z-10',
-                isSheet ? 'px-4 py-6' : 'tx-sidebar hidden lg:flex',
+                isSheet ? 'w-full min-w-0 px-4 py-6' : 'tx-sidebar hidden lg:flex',
             )}
         >
             <div className={cn(
@@ -40,16 +40,19 @@ export function ServerSidebar({ isSheet }: ServerSidebarProps) {
             <DynamicAdvert placement='sidebar' />
 
             {window.txConsts.isWebInterface ? (
-                <div className='flex flex-col items-center justify-center gap-1 text-sm font-light opacity-85 hover:opacity-100'>
+                <footer className='flex w-full min-w-0 flex-col items-center justify-center gap-1 text-center text-xs sm:text-sm leading-tight font-light opacity-85 hover:opacity-100'>
+                    <span className='w-full text-muted-foreground attempt-word-wrap'>
+                        sfxPanel · VI:MP Pre-Alpha
+                    </span>
                     <span className={cn(
-                        'text-muted-foreground',
+                        'w-full text-muted-foreground attempt-word-wrap',
                         window.txConsts.txaVersion.includes('-') && 'text-destructive-inline font-semibold',
                     )}>
-                        sfxPanel · VI:MP Pre-Alpha · tx: <strong>v{window.txConsts.txaVersion}</strong>
-                        &nbsp;|
+                        tx: <strong>v{window.txConsts.txaVersion}</strong>
+                        {' | '}
                         fx: <strong>b{window.txConsts.fxsVersion}</strong>
                     </span>
-                </div>
+                </footer>
             ) : null}
         </aside>
     );
